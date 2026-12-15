@@ -1,25 +1,26 @@
 const mongoose = require('mongoose');
 
-const cartItemSchema = new mongoose.Schema({
-  product: {
+const cartSchema = new mongoose.Schema({
+  userName: {
+    type: String,
+    required: [true, 'userName is mandatory'],
+    trim: true
+  },
+  productId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Product',
-    required: true
+    required: [true, 'productId is mandatory']
   },
   quantity: {
     type: Number,
-    required: true,
-    min: 1,
+    required: [true, 'quantity is mandatory'],
+    min: [1, 'Quantity must be at least 1'],
     default: 1
+  },
+  addedAt: {
+    type: Date,
+    default: Date.now
   }
-}, { _id: false });
-
-const cartSchema = new mongoose.Schema({
-  items: [cartItemSchema],
-  totalAmount: {
-    type: Number,
-    default: 0
-  }
-}, { timestamps: true });
+});
 
 module.exports = mongoose.model('Cart', cartSchema);
